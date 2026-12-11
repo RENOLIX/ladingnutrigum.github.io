@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: NutriGum",
+  "extensions": {
+    "colorMeta": {
+      "raspberry": { "role": "primary", "displayName": "Sachet Raspberry", "canonical": "#C8103E", "tonalRamp": ["#3A0412", "#5C071D", "#8A0B2C", "#C8103E", "#DC1A4B", "#EC6684", "#F6AFBF", "#FCE3E9"] },
+      "raspberry-hi": { "role": "primary", "displayName": "Pressed Raspberry", "canonical": "#DC1A4B", "tonalRamp": ["#3E0614", "#650A21", "#9A1236", "#DC1A4B", "#E64A6F", "#EF7E98", "#F7B9C7", "#FDE8ED"] },
+      "raspberry-deep": { "role": "primary", "displayName": "Back-Panel Raspberry", "canonical": "#7A0A27", "tonalRamp": ["#2A030D", "#4A0618", "#7A0A27", "#9E2443", "#BF4F6B", "#D98399", "#EDB9C6", "#FAE8ED"] },
+      "raspberry-ink": { "role": "primary", "displayName": "Raspberry Ink", "canonical": "#5C071D", "tonalRamp": ["#22020A", "#3D0513", "#5C071D", "#7F2238", "#A44B60", "#C77F90", "#E4B8C2", "#F8E9ED"] },
+      "butter": { "role": "secondary", "displayName": "Butter Yellow", "canonical": "#FFD84D", "tonalRamp": ["#4A3A00", "#7A6000", "#B38D00", "#E6B800", "#FFD84D", "#FFE380", "#FFEDB3", "#FFF8E0"] },
+      "label-pink": { "role": "tertiary", "displayName": "Label Pink", "canonical": "#F9C9D3", "tonalRamp": ["#4D1A25", "#7A3244", "#A85468", "#D18294", "#EAA8B7", "#F9C9D3", "#FCDDE4", "#FEF1F4"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#24080F" },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#5E4148" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#FFFFFF" },
+      "mist": { "role": "neutral", "displayName": "Mist", "canonical": "#FBF1F3" },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#EBD9DE" },
+      "field-stroke": { "role": "neutral", "displayName": "Field Stroke", "canonical": "#E2CBD1" },
+      "on-raspberry": { "role": "neutral", "displayName": "On-Raspberry Tint", "canonical": "#FFE3E9" },
+      "on-raspberry-soft": { "role": "neutral", "displayName": "On-Raspberry Soft Tint", "canonical": "#FFDCE4" },
+      "on-deep": { "role": "neutral", "displayName": "On-Deep Tint", "canonical": "#F4C2CE" },
+      "ok-green": { "role": "status", "displayName": "Verified Green", "canonical": "#0F7A43" },
+      "error": { "role": "status", "displayName": "Error Red", "canonical": "#B00D36" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only, white on raspberry, stacked lines." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2, balanced wrap." },
+      "title": { "displayName": "Title", "purpose": "h3 in rows, steps, timeline, coupon heads." },
+      "body": { "displayName": "Body", "purpose": "Running text." },
+      "lede": { "displayName": "Lede", "purpose": "Section intro under h2, soft ink, max 60ch." },
+      "label": { "displayName": "Label", "purpose": "Uppercase table headers, timeline markers, footer headings; always attached to data." },
+      "numeral": { "displayName": "Numeral", "purpose": "Every quantity: prices, doses, percentages, counts, ratings, step numbers." }
+    },
+    "shadows": [
+      { "name": "button-on-raspberry", "value": "0 14px 30px -14px rgba(60,0,15,.8)", "purpose": "White button on a raspberry field." },
+      { "name": "button-on-white", "value": "0 12px 24px -12px rgba(122,10,39,.7)", "purpose": "Raspberry button." },
+      { "name": "sticker", "value": "0 14px 24px -12px rgba(40,0,10,.75)", "purpose": "Price sticker." },
+      { "name": "coupon", "value": "0 40px 70px -40px rgba(40,0,10,.9)", "purpose": "Order coupon on the raspberry field." },
+      { "name": "sticky-bar", "value": "0 -14px 30px -20px rgba(60,0,15,.45)", "purpose": "Mobile bottom order bar." },
+      { "name": "focus-halo", "value": "0 0 0 4px rgba(200,16,62,.14)", "purpose": "Input focus halo." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Single easing for all transforms and entrances." },
+      { "name": "press", "value": "transform .18s var(--ease); scale(.97)", "purpose": "Button press feedback." },
+      { "name": "sticker-settle", "value": ".9s var(--ease) .25s; rotate(-28deg) scale(1.25) to rotate(-9deg) scale(1)", "purpose": "Price sticker entrance on load." },
+      { "name": "sticky-slide", "value": "transform .35s var(--ease)", "purpose": "Mobile order bar reveal." },
+      { "name": "scissors-cut", "value": "1.6s var(--ease) .2s", "purpose": "Scissors travel the perforation once when the coupon enters view." },
+      { "name": "reduced-motion", "value": "animation:none; transition:none", "purpose": "All motion removed under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "720px" },
+      { "name": "desktop", "value": "980px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "White Button",
+      "kind": "button",
+      "refersTo": "button-white",
+      "description": "Primary CTA on raspberry fields; hover turns butter.",
+      "html": "<div class=\"ds-field\"><a href=\"#\" class=\"ds-btn ds-btn-white\">Commander ma cure <svg class=\"ds-i\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-field{background:#C8103E;padding:28px} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 30px;border-radius:999px;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:1.06rem;letter-spacing:-.01em;text-decoration:none;transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s ease} .ds-btn:active{transform:scale(.97)} .ds-btn:focus-visible{outline:3px solid #FFD84D;outline-offset:3px} .ds-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.16,1,.3,1)} .ds-btn:hover .ds-i{transform:translateX(4px)} .ds-btn-white{background:#fff;color:#C8103E;box-shadow:0 14px 30px -14px rgba(60,0,15,.8)} .ds-btn-white:hover{background:#FFD84D;color:#5C071D}"
+    },
+    {
+      "name": "Raspberry Button",
+      "kind": "button",
+      "refersTo": "button-raspberry",
+      "description": "Primary CTA on white panels and in the coupon.",
+      "html": "<a href=\"#\" class=\"ds-btn-r\">Je profite de l'offre <svg class=\"ds-i-r\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-r{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 30px;border-radius:999px;background:#C8103E;color:#fff;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:1.06rem;letter-spacing:-.01em;text-decoration:none;box-shadow:0 12px 24px -12px rgba(122,10,39,.7);transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s ease} .ds-btn-r:hover{background:#DC1A4B} .ds-btn-r:active{transform:scale(.97)} .ds-btn-r:focus-visible{outline:3px solid #FFD84D;outline-offset:3px} .ds-i-r{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.16,1,.3,1)} .ds-btn-r:hover .ds-i-r{transform:translateX(4px)}"
+    },
+    {
+      "name": "Heat-Seal Crimp Edge",
+      "kind": "custom",
+      "description": "Ribbed strip ending in a zigzag where a raspberry field meets white.",
+      "html": "<div class=\"ds-crimp-demo\"><div class=\"ds-redfield\"></div><div class=\"ds-seal\"></div><div class=\"ds-white\"></div></div>",
+      "css": ".ds-redfield{height:40px;background:#C8103E} .ds-white{height:30px;background:#fff} .ds-seal{position:relative;height:22px;color:#C8103E} .ds-seal::before{content:\"\";position:absolute;inset:0 0 10px;background:repeating-linear-gradient(180deg,currentColor 0 2px,color-mix(in srgb,currentColor 82%,#000) 2px 4px)} .ds-seal::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:10px;background:currentColor;-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M0 0h14L7 10z'/%3E%3C/svg%3E\") repeat-x 0 0/14px 10px;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M0 0h14L7 10z'/%3E%3C/svg%3E\") repeat-x 0 0/14px 10px}"
+    },
+    {
+      "name": "Price Sticker",
+      "kind": "custom",
+      "refersTo": "price-sticker",
+      "description": "Rotated butter circle carrying the cure price; settles in on load.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-sticker\"><small>La cure</small><span class=\"ds-num\">3100<sup>DA</sup></span><small>3 mois</small></div></div>",
+      "css": ".ds-stage{background:#C8103E;padding:30px} .ds-sticker{width:104px;height:104px;border-radius:50%;background:#FFD84D;color:#5C071D;display:grid;place-content:center;text-align:center;transform:rotate(-9deg);box-shadow:0 14px 24px -12px rgba(40,0,10,.75);font-family:Archivo,system-ui,sans-serif;animation:ds-settle .9s cubic-bezier(.16,1,.3,1) .25s both} .ds-sticker small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.1} .ds-num{font-family:'Archivo Narrow',Archivo,sans-serif;font-variant-numeric:tabular-nums lining-nums;font-weight:700;font-size:2.1rem;line-height:.9;letter-spacing:-.03em} .ds-num sup{font-size:.9rem;vertical-align:.95em;margin-left:1px} @keyframes ds-settle{from{transform:rotate(-28deg) scale(1.25)}to{transform:rotate(-9deg) scale(1)}} @media (prefers-reduced-motion:reduce){.ds-sticker{animation:none}}"
+    },
+    {
+      "name": "Ruled Panel",
+      "kind": "card",
+      "refersTo": "ruled-panel",
+      "description": "Back-of-pack box: 2px ink border, cells divided by ink rules.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-cell\"><h3>Pousse</h3><p>Biotine et zinc contribuent au maintien de cheveux normaux.</p></div><div class=\"ds-cell\"><h3>Force</h3><p>Une gummy par jour, sans gélule à avaler.</p></div></div>",
+      "css": ".ds-panel{display:grid;grid-template-columns:1fr 1fr;border:2px solid #24080F;border-radius:24px;overflow:hidden;font-family:Archivo,system-ui,sans-serif;color:#24080F;background:#fff} .ds-cell{padding:24px 20px 26px} .ds-cell:first-child{border-right:1px solid #24080F} .ds-cell h3{font-size:1.6rem;font-weight:900;letter-spacing:-.035em;line-height:1.02;margin:0 0 10px} .ds-cell p{color:#5E4148;font-size:.97rem;margin:0;line-height:1.55}"
+    },
+    {
+      "name": "Composition Fact Row",
+      "kind": "custom",
+      "description": "Nutrient row with Narrow dose and a butter %VNR bar on the deep raspberry field.",
+      "html": "<div class=\"ds-deep\"><div class=\"ds-fact\"><span class=\"ds-name\">Biotine (B8)</span><span class=\"ds-n ds-dose\">30 µg</span><span class=\"ds-role\">Contribue au maintien de cheveux normaux.</span><span class=\"ds-bar\" style=\"--v:60%\"><i></i><span class=\"ds-n\">60 %</span></span></div></div>",
+      "css": ".ds-deep{background:#7A0A27;color:#fff;padding:8px 22px;font-family:Archivo,system-ui,sans-serif;border-top:3px solid #fff} .ds-fact{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;align-items:baseline} .ds-name{font-weight:800;font-size:1.02rem} .ds-n{font-family:'Archivo Narrow',Archivo,sans-serif;font-variant-numeric:tabular-nums lining-nums;font-weight:700} .ds-dose{font-size:1.3rem;text-align:right} .ds-role{grid-column:1/-1;color:#F4C2CE;font-size:.92rem} .ds-bar{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:6px} .ds-bar i{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.16);position:relative;overflow:hidden} .ds-bar i::after{content:\"\";position:absolute;inset:0 auto 0 0;width:var(--v);max-width:100%;background:#FFD84D;border-radius:6px} .ds-bar .ds-n{font-size:.95rem;min-width:64px;text-align:right;color:#FFE3E9}"
+    },
+    {
+      "name": "Coupon Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Order form input with raspberry focus halo and error state.",
+      "html": "<div class=\"ds-coupon\"><label class=\"ds-label\" for=\"ds-n\">Nom et prénom</label><input id=\"ds-n\" class=\"ds-input\" placeholder=\"Ex : Amina Benali\"></div>",
+      "css": ".ds-coupon{background:#fff;border-radius:28px;padding:26px 20px 24px;box-shadow:0 40px 70px -40px rgba(40,0,10,.9);font-family:Archivo,system-ui,sans-serif;color:#24080F} .ds-label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px} .ds-input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;min-height:54px;padding:0 16px;border-radius:14px;border:1.5px solid #E2CBD1;background:#fff;color:#24080F;transition:border-color .15s ease,box-shadow .15s ease;appearance:none} .ds-input::placeholder{color:#7A6066} .ds-input:hover{border-color:#C8103E} .ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#C8103E;box-shadow:0 0 0 4px rgba(200,16,62,.14)}"
+    },
+    {
+      "name": "Gift Chip",
+      "kind": "chip",
+      "refersTo": "chip-gift",
+      "description": "Butter pill marking the free third month.",
+      "html": "<span class=\"ds-free\">Offert</span>",
+      "css": ".ds-free{display:inline-flex;align-items:center;gap:6px;background:#FFD84D;color:#5C071D;font-family:Archivo,system-ui,sans-serif;font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:999px}"
+    },
+    {
+      "name": "Sticky Order Bar",
+      "kind": "nav",
+      "refersTo": "sticky-bar",
+      "description": "Mobile-only fixed bar with Narrow price and raspberry pill CTA.",
+      "html": "<div class=\"ds-sticky\"><div class=\"ds-sp\"><span class=\"ds-spn\">3100 DA</span><small>Cure 3 mois</small></div><a href=\"#\" class=\"ds-sbtn\">Commander</a></div>",
+      "css": ".ds-sticky{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#fff;border-top:1px solid #EBD9DE;box-shadow:0 -14px 30px -20px rgba(60,0,15,.45);font-family:Archivo,system-ui,sans-serif} .ds-sp{line-height:1.1} .ds-spn{font-family:'Archivo Narrow',Archivo,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:1.55rem;color:#C8103E} .ds-sp small{display:block;font-size:.8rem;font-weight:600;color:#5E4148} .ds-sbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;border-radius:999px;background:#C8103E;color:#fff;font-weight:800;text-decoration:none;transition:background-color .18s ease,transform .18s cubic-bezier(.16,1,.3,1)} .ds-sbtn:hover{background:#DC1A4B} .ds-sbtn:active{transform:scale(.97)} .ds-sbtn:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sachet, Front and Back",
+    "overview": "The page is a confectionery sachet laid flat. Its front is a drenched raspberry field that sells: monumental white headline, the product photo, the price sticker and a white pill button. Its back is a white information panel set in ink with hairline rules, a nutrition-facts table, a receipt and a tear-off order coupon. The two faces meet at heat-seal crimp edges, the one structural ornament the system owns.\n\nDensity is mobile-first and single-column, with long ruled lists instead of card grids. Colour lives in fields, edges and the one butter-yellow accent; text and form controls stay achromatic. Every quantity (price, dose, percentage, count, step number) is set in one engineered digit form: Archivo Narrow 700 with tabular lining numerals. Photography is never boxed; each image is feathered into its field with a soft vertical mask so the product appears to sit in the paper.",
+    "keyCharacteristics": [
+      "Raspberry fields for selling regions (hero, offer, order); deep raspberry for the composition panel; white for everything informational.",
+      "Crimped heat-seal edge wherever a raspberry field meets white.",
+      "One sans family: Archivo 800-900 for headlines, Archivo 400 for text, Archivo Narrow 700 tabular for every number.",
+      "Butter yellow is the only accent, reserved for the price sticker, free-gift marks, VNR bars, white-button hover and focus.",
+      "Frameless, edge-to-edge photos with feathered top and bottom masks.",
+      "Pill buttons, generous radii on containers, hairline rules for structure."
+    ],
+    "rules": [
+      { "name": "The Two Faces Rule", "body": "A section is either a raspberry field (selling) or a white panel (informing). There is no third surface colour besides mist for quiet emphasis and deep raspberry for the facts panel.", "section": "colors" },
+      { "name": "The One Yellow Rule", "body": "Butter is the only accent and it always means value or focus: price, free gift, dose fill, hover on the main button, keyboard focus. Never use it for decoration or body text.", "section": "colors" },
+      { "name": "The Achromatic Text Rule", "body": "Text is white or a pink tint on raspberry, ink or soft ink on white. Coloured text on white is limited to raspberry totals, raspberry step numerals and status green/red.", "section": "colors" },
+      { "name": "The Engineered Digit Rule", "body": "Every quantity on the page, including prices, doses, percentages, counts, ratings and step numbers, is set in Archivo Narrow 700 with `tabular-nums lining-nums`. A number in body Archivo is a bug.", "section": "typography" },
+      { "name": "The No-Serif Rule", "body": "Sans only, at every level. The brand pinned this.", "section": "typography" },
+      { "name": "The Tinted Shadow Rule", "body": "Every shadow is a large, negative-spread raspberry-black blur under a physical object. Cards, rows and panels carry no shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** set every quantity in Archivo Narrow 700 with tabular lining numerals.",
+      "**Do** put a crimp edge (`seal` / `seal up` / `seal deep`) at every boundary between a raspberry field and white.",
+      "**Do** keep selling moments on raspberry with a white pill button, and informational content on white with ink text and hairline rules.",
+      "**Do** reserve butter yellow for price, free gift, dose fill, the white-button hover and focus.",
+      "**Do** feather photos into their field with the vertical mask and let them run edge to edge on mobile.",
+      "**Do** use tinted, negative-spread shadows only under physical objects (buttons, sticker, coupon, sticky bar).",
+      "**Do** use stroked 1.8px line icons from the inline SVG sprite, in raspberry on white and label pink or white on raspberry."
+    ],
+    "donts": [
+      "**Don't** use a serif or any second type family.",
+      "**Don't** let pale pink become a field: mist and label pink stay small, never a section background behind a selling moment.",
+      "**Don't** box or frame product photos with borders, white mats or card shadows.",
+      "**Don't** introduce a second accent colour beside butter.",
+      "**Don't** put shadows on rows, panels or quote cards; structure comes from rules and borders.",
+      "**Don't** set numbers in body Archivo or with proportional figures.",
+      "**Don't** add hard offset shadows or square-cornered buttons; objects are soft and round, information is ruled."
+    ]
+  }
+}
