@@ -94,13 +94,12 @@ p{text-wrap:pretty}
 .site .btn{min-height:44px;padding:0 20px;font-size:.92rem}
 
 /* ---------- Hero / pack front ---------- */
-.hero{background:#C1A8AB;color:var(--ink);padding:2px 0 40px;overflow:hidden;isolation:isolate}
-.gallery::after{content:"";position:absolute;z-index:-1;top:50%;left:-100vw;right:-100vw;height:300vh;background:#C8B3B8}
+.hero{background:#F5C6D3;color:var(--ink);padding:2px 0 40px;overflow:hidden;isolation:isolate}
 .hero-grid{display:grid;gap:18px;grid-template-areas:"head" "gallery" "cta"}
 .hero-head{grid-area:head}.gallery{grid-area:gallery}.hero-cta{grid-area:cta}
 .hero h1{font-size:clamp(2.5rem,10.6vw,4.6rem);font-weight:900;letter-spacing:-.045em;line-height:.92;color:var(--rasp-ink)}
 .hero h1 span{display:block}
-.hero h1 .soft{color:var(--rasp-deep)}
+.hero h1 .soft{color:var(--rasp)}
 .hero-sub{display:none;font-size:1.08rem;color:#3F242A;margin-top:18px;max-width:46ch}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:600;font-size:.95rem;color:#3F242A}
 .stars{position:relative;display:inline-flex;color:rgba(92,7,29,.18)}
@@ -115,14 +114,14 @@ p{text-wrap:pretty}
 .hero-cta{margin-top:4px}
 .hero-cta .hero-note{margin-top:14px;margin-bottom:0}
 .hero-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.hero-price .now{font-size:2.6rem;line-height:1;color:var(--rasp-deep)}
+.hero-price .now{font-size:2.6rem;line-height:1;color:var(--rasp)}
 .hero-price .now small{font-family:var(--sans);font-size:1rem;font-weight:800;margin-left:4px}
 .hero-price s{color:#3F242A;font-size:1.15rem}
 .hero-price .tag{background:var(--rasp);color:#fff;font-weight:800;font-size:.82rem;padding:5px 12px;border-radius:999px}
 .hero-note{font-size:.95rem;color:#3F242A;margin-bottom:18px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-size:.92rem;font-weight:600}
 .trust span{display:inline-flex;align-items:center;gap:8px}
-.trust .i{width:20px;height:20px;color:var(--rasp-deep)}
+.trust .i{width:20px;height:20px;color:var(--rasp)}
 
 /* ---------- Pack claims ribbon ---------- */
 .claims{padding-bottom:4px}
@@ -397,7 +396,6 @@ footer ul{list-style:none;display:grid;gap:4px}
   .hero-sub{display:block}
   .hero-cta{align-self:start;margin-top:26px}
   .gallery{align-self:center}
-  .gallery img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
   .sol{--W:50vw;padding:var(--P) 0}
   .sol-grid{grid-template-columns:50vw 1fr;align-items:center}
   .sol-copy{width:auto;margin:0;padding:0 max(40px,calc((100vw - 1160px)/2)) 0 64px}
@@ -449,13 +447,13 @@ footer ul{list-style:none;display:grid;gap:4px}
     <a href="#commander" class="btn btn-white">Commander</a>
   </div>
 </header>
-<div class="seal" style="--behind:#C1A8AB" aria-hidden="true"></div>
+<div class="seal" style="--behind:#F5C6D3" aria-hidden="true"></div>
 
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="gallery">
       <div class="window bleed">
-        <img id="mainImg" src="assets/2.jpg" alt="Flacon NutriGum Gummies Cheveux et Ongles" width="957" height="957" fetchpriority="high">
+        <img id="mainImg" src="assets/2-rose.jpg" alt="Flacon NutriGum Gummies Cheveux et Ongles" width="957" height="957" fetchpriority="high">
       </div>
 
     </div>
@@ -488,7 +486,7 @@ footer ul{list-style:none;display:grid;gap:4px}
     </div>
   </div>
 </section>
-<div class="seal up" style="--behind:#C8B3B8" aria-hidden="true"></div>
+<div class="seal up" style="--behind:#F5C6D3" aria-hidden="true"></div>
 <section class="sec order" id="commander">
   <div class="wrap">
     <div class="sec-head center" style="margin-bottom:0">
