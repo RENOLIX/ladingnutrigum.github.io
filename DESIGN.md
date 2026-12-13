@@ -21,35 +21,35 @@ colors:
   error: "#B00D36"
 typography:
   display:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Archivo, Cairo, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "clamp(2.5rem, 10.6vw, 4.6rem)"
     fontWeight: 900
     lineHeight: 0.92
     letterSpacing: "-0.045em"
   headline:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Archivo, Cairo, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "clamp(2rem, 7vw, 3.4rem)"
     fontWeight: 800
     lineHeight: 1.02
     letterSpacing: "-0.03em"
   title:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Archivo, Cairo, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.2rem"
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   body:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Archivo, Cairo, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.55
   lede:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Archivo, Cairo, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.1rem"
     fontWeight: 400
     lineHeight: 1.55
   label:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Archivo, Cairo, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "0.8rem"
     fontWeight: 700
     letterSpacing: "0.06em"
@@ -182,6 +182,7 @@ A two-field palette: saturated raspberry for the pack front, white with ink for 
 **Display Font:** Archivo (variable 100-900, with system-ui fallback)
 **Body Font:** Archivo
 **Numeral Font:** Archivo Narrow 700 (with Archivo fallback)
+**Arabic Font:** Cairo (variable 400-800, Arabic subset only, chained after Archivo in `--sans` so Arabic glyphs fall through to it; used by the order form, `lang="ar" dir="rtl"`)
 
 **Character:** One grotesk at two widths. Normal-width Archivo carries words, from 900-weight monumental headlines to 400-weight text; the narrow cut carries numbers so every price and dose reads like a printed label.
 
