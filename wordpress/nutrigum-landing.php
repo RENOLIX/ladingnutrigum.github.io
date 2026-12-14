@@ -2,7 +2,7 @@
 /**
  * Plugin Name: NutriGum Landing – Nos offres
  * Description: Page « Nos offres » (cure 3 mois, 2 flacons achetés = 1 offert) affichée seule, sans le menu du site. Chaque commande du formulaire devient une commande WooCommerce (paiement à la livraison), avec la livraison calculée par WooCommerce.
- * Version: 1.2.1
+ * Version: 1.3.1
  * Author: NutriGum
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -441,4 +441,131 @@ function ngl_order_line_shortcode() {
 			. ',currency:"' . esc_js( $order->get_currency() ) . '",content_ids:["' . (int) NGL_PRODUCT_ID . '"],content_type:"product"},{eventID:"ngl-' . (int) $order->get_id() . '"});}</script>';
 	}
 	return $html;
+}
+
+/* ------------------------------------------------------------------ *
+ * Pop-up « Offre cure 3 mois » sur la page d'accueil
+ * Affiché après quelques secondes, une fois par jour et par visiteur.
+ * ------------------------------------------------------------------ */
+
+add_action( 'wp_footer', 'ngl_home_popup', 50 );
+function ngl_home_popup() {
+	if ( ! is_front_page() || is_admin() ) {
+		return;
+	}
+	$page = get_page_by_path( NGL_SLUG );
+	$url  = $page ? get_permalink( $page ) : home_url( '/' . NGL_SLUG . '/' );
+	$a    = plugin_dir_url( __FILE__ ) . 'landing/assets/';
+	$unit = NGL_CURE_PRICE / 2; // prix d'un flacon : 1 550 DA
+	$full = $unit * NGL_BOTTLES_PER_CURE;
+	$fmt  = function ( $n ) {
+		return number_format( (float) $n, 0, ',', "\u{00A0}" );
+	};
+	?>
+	<div class="nglp" id="nglp" role="dialog" aria-modal="true" aria-labelledby="nglp-t" hidden>
+		<style>
+			@font-face{font-family:"NGLP Archivo";font-style:normal;font-weight:100 900;font-display:swap;src:url("<?php echo esc_url( $a . 'fonts/archivo-latin.woff2' ); ?>") format("woff2")}
+			@font-face{font-family:"NGLP Narrow";font-style:normal;font-weight:400 700;font-display:swap;src:url("<?php echo esc_url( $a . 'fonts/archivo-narrow-latin.woff2' ); ?>") format("woff2")}
+			.nglp{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:16px;font-family:"NGLP Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;color:#24080F;-webkit-font-smoothing:antialiased}
+			.nglp[hidden]{display:none}
+			.nglp *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:0;text-transform:none}
+			.nglp-bg{position:absolute;inset:0;background:rgba(36,8,15,.58);opacity:0;transition:opacity .35s ease}
+			.nglp-box{position:relative;width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:5fr 7fr;border-radius:26px;background:#fff;box-shadow:0 40px 90px -30px rgba(36,8,15,.6);opacity:0;transform:translateY(18px) scale(.97);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+			.nglp.is-open .nglp-bg{opacity:1}
+			.nglp.is-open .nglp-box{opacity:1;transform:none}
+			.nglp-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#5C071D;display:grid;place-items:center;cursor:pointer;transition:background .15s ease}
+			.nglp-x:hover{background:#fff}
+			.nglp-x svg{width:20px;height:20px}
+			.nglp-cart{padding:26px 22px 24px;display:flex;flex-direction:column;gap:14px;border-right:1px solid #EBD9DE}
+			.nglp-k{font-size:.78rem;font-weight:800;color:#7A0A27;text-transform:uppercase;letter-spacing:.08em;padding-bottom:10px;border-bottom:1.5px solid #24080F}
+			.nglp-item{display:grid;grid-template-columns:1fr;gap:12px;align-items:center}
+			.nglp-item img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:#F5C6D3;display:block}
+			.nglp-item b{display:block;font-size:.95rem;font-weight:800;line-height:1.25}
+			.nglp-item span{display:block;font-size:.82rem;color:#5E4148;margin-top:3px}
+			.nglp-lines{margin-top:auto;display:grid;gap:8px;padding-top:12px;border-top:1px dashed #EBD9DE;font-size:.9rem}
+			.nglp-l{display:flex;justify-content:space-between;gap:10px;color:#5E4148}
+			.nglp-n{font-family:"NGLP Narrow","NGLP Archivo",sans-serif;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+			.nglp-l s{color:#8A6E75}
+			.nglp-off{color:#C8103E;font-weight:700}
+			.nglp-tot{color:#24080F;font-weight:800;font-size:1.02rem}
+			.nglp-tot .nglp-n{color:#B00D36;font-size:1.15rem}
+			.nglp-deal{background:#F5C6D3;padding:34px 30px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+			.nglp-pre{font-size:1rem;font-weight:700;color:#B00D36}
+			.nglp-h{font-weight:900;line-height:.95;color:#24080F;font-size:clamp(2.1rem,6.2vw,3.3rem)}
+			.nglp-h span{display:block}
+			.nglp-h .nglp-free{color:#B00D36}
+			.nglp-tag{display:inline-block;background:#FFD84D;color:#24080F;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;padding:6px 12px;border-radius:999px;transform:rotate(-3deg)}
+			.nglp-price{font-size:1rem;color:#5C071D}
+			.nglp-price b{font-family:"NGLP Narrow","NGLP Archivo",sans-serif;font-size:1.6rem;color:#B00D36;font-weight:700}
+			.nglp-price s{color:#7A4A55;margin-left:6px}
+			.nglp-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;min-height:56px;margin-top:4px;padding:0 26px;border-radius:999px;background:#C8103E;color:#fff!important;font-weight:800;font-size:1.06rem;text-decoration:none!important;box-shadow:0 16px 30px -16px rgba(122,10,39,.9);transition:background .15s ease,transform .15s ease}
+			.nglp-go:hover{background:#DC1A4B}
+			.nglp-go:active{transform:scale(.98)}
+			.nglp-go svg{width:18px;height:18px}
+			.nglp-note{font-size:.8rem;color:#5C071D}
+			.nglp-no{border:0;background:none;color:#5C071D;text-decoration:underline;font-size:.82rem;cursor:pointer;min-height:36px}
+			@media (max-width:640px){
+				.nglp{align-items:end;padding:0}
+				.nglp-box{grid-template-columns:1fr;border-radius:24px 24px 0 0;max-height:92dvh}
+				.nglp-deal{order:-1;padding:30px 20px 22px}
+				.nglp-cart{border-right:0;border-top:1px solid #EBD9DE;padding:18px 20px 22px;gap:12px}
+				.nglp-item{grid-template-columns:64px 1fr}
+				.nglp-item img{width:64px;height:64px;aspect-ratio:auto;border-radius:12px}
+			}
+			@media (prefers-reduced-motion:reduce){.nglp-bg,.nglp-box{transition:none}}
+		</style>
+		<div class="nglp-bg" data-nglp-close></div>
+		<div class="nglp-box">
+			<button type="button" class="nglp-x" data-nglp-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+			<div class="nglp-cart">
+				<div class="nglp-k">Votre cure 3 mois</div>
+				<div class="nglp-item">
+					<img src="<?php echo esc_url( $a . '2-rose.jpg' ); ?>" alt="" width="84" height="84" loading="lazy">
+					<div><b>Gummies Cheveux &amp; Ongles</b><span><?php echo (int) NGL_BOTTLES_PER_CURE; ?> flacons · 3 mois</span></div>
+				</div>
+				<div class="nglp-lines">
+					<div class="nglp-l"><span>Prix normal</span><s class="nglp-n"><?php echo esc_html( $fmt( $full ) ); ?> DA</s></div>
+					<div class="nglp-l nglp-off"><span>3e flacon offert</span><span class="nglp-n">−<?php echo esc_html( $fmt( $unit ) ); ?> DA</span></div>
+					<div class="nglp-l nglp-tot"><span>Vous payez</span><span class="nglp-n"><?php echo esc_html( $fmt( NGL_CURE_PRICE ) ); ?> DA</span></div>
+				</div>
+			</div>
+			<div class="nglp-deal">
+				<div class="nglp-pre">Offre cure 3 mois</div>
+				<div class="nglp-h" id="nglp-t"><span>2 achetés</span><span class="nglp-free">= 1 offert</span></div>
+				<span class="nglp-tag">3e flacon gratuit</span>
+				<div class="nglp-price"><b><?php echo esc_html( $fmt( NGL_CURE_PRICE ) ); ?> DA</b><s><?php echo esc_html( $fmt( $full ) ); ?> DA</s></div>
+				<a class="nglp-go" href="<?php echo esc_url( $url ); ?>">J'en profite <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+				<div class="nglp-note">Paiement à la livraison · 58 wilayas</div>
+				<button type="button" class="nglp-no" data-nglp-close>Non merci</button>
+			</div>
+		</div>
+	</div>
+	<script>
+	(function () {
+		var el = document.getElementById("nglp"); if (!el) return;
+		var KEY = "nglp_seen", DAY = 864e5, last = 0;
+		try { last = +localStorage.getItem(KEY) || 0; } catch (e) {}
+		var force = /[?&]nglp=1/.test(location.search);
+		if (!force && Date.now() - last < DAY) return;
+		var prev = null;
+		function close() {
+			el.classList.remove("is-open");
+			document.removeEventListener("keydown", onKey);
+			setTimeout(function () { el.hidden = true; }, 350);
+			if (prev && prev.focus) prev.focus();
+		}
+		function onKey(e) { if (e.key === "Escape") close(); }
+		function open() {
+			try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+			prev = document.activeElement;
+			el.hidden = false;
+			requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("is-open"); }); });
+			el.querySelector(".nglp-x").focus({ preventScroll: true });
+			document.addEventListener("keydown", onKey);
+		}
+		el.addEventListener("click", function (e) { if (e.target.closest("[data-nglp-close]")) close(); });
+		setTimeout(open, force ? 300 : 5000);
+	})();
+	</script>
+	<?php
 }
