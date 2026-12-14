@@ -335,6 +335,16 @@ p{text-wrap:pretty}
 .field .err{display:none;align-items:center;gap:6px;color:#B00D36;font-size:.84rem;font-weight:600;margin-top:6px}
 .field .err .i{width:15px;height:15px;stroke-width:2.4}
 [dir=rtl] .perf{direction:ltr}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ship{margin:4px 0 16px}
+.ship-t{display:block;font-size:.92rem;font-weight:700;margin-bottom:8px}
+.ship-list{display:grid;gap:8px}
+.ship-opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;border:1.5px solid #E2CBD1;border-radius:14px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.ship-opt input{accent-color:var(--rasp);width:18px;height:18px;margin:0;flex:none}
+.ship-opt span{flex:1;font-weight:600}
+.ship-opt .num{flex:none;font-size:1.05rem;font-weight:700}
+.ship-opt:has(input:checked){border-color:var(--rasp);background:#FFF6F8}
+.done-no{font-weight:700;color:var(--ink);margin-bottom:6px}
 [dir=rtl] .field select{background-position:left 16px center;padding-left:44px;padding-right:16px}
 [dir=rtl] .field input[dir=ltr]{text-align:right}
 [dir=rtl] .field input[dir=ltr]:placeholder-shown{text-align:right}
@@ -516,6 +526,7 @@ footer ul{list-style:none;display:grid;gap:4px}
     <div class="order-grid">
       <div class="coupon">
         <form id="orderForm" novalidate>
+          <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="coupon-head">
             <img src="assets/4.jpg" alt="" width="1254" height="1254" loading="lazy">
             <div><b>علاج 3 أشهر للشعر والأظافر</b><span>3 علب من 30 حبة، منها علبة مجانية</span></div>
@@ -548,6 +559,11 @@ footer ul{list-style:none;display:grid;gap:4px}
             <input id="address" name="address" type="text" autocomplete="street-address" placeholder="الحي، الشارع، الرقم">
           </div>
 
+          <div class="ship" id="ship" hidden>
+            <b class="ship-t">طريقة التوصيل</b>
+            <div class="ship-list" id="shipList" role="radiogroup" aria-label="طريقة التوصيل"></div>
+          </div>
+
           <div class="qty">
             <div><b>عدد العلاجات</b><small>علاج واحد = 3 علب</small></div>
             <div class="stepper">
@@ -560,7 +576,7 @@ footer ul{list-style:none;display:grid;gap:4px}
           <div class="sum">
             <div class="line"><span>العلب المستلمة</span><span class="num" id="sumBottles">3</span></div>
             <div class="line"><span>منها مجانية</span><span class="num ok" id="sumFree">1</span></div>
-            <div class="line"><span>التوصيل</span><span style="color:var(--ink-2);font-size:.92rem">يُؤكَّد عبر الهاتف</span></div>
+            <div class="line"><span>التوصيل</span><span id="sumShip" style="color:var(--ink-2);font-size:.92rem">يُؤكَّد عبر الهاتف</span></div>
             <div class="line total"><span>المجموع</span><span class="num" id="sumTotal">3100 دج</span></div>
           </div>
 
@@ -571,6 +587,7 @@ footer ul{list-style:none;display:grid;gap:4px}
         <div class="done" id="done" role="status">
           <div class="done-ico"><svg class="i"><use href="#i-check"/></svg></div>
           <h3>شكرًا، تم استلام طلبك!</h3>
+          <p class="done-no" id="doneNo" hidden></p>
           <p>سيتصل بك فريقنا قريبًا على الرقم <b id="donePhone" class="num" dir="ltr"></b> لتأكيد الطلب والتوصيل.</p>
         </div>
       </div>
@@ -727,39 +744,86 @@ footer ul{list-style:none;display:grid;gap:4px}
 
 <script>
 /* ====== CONFIGURATION ======
-   ORDER_ENDPOINT : adresse qui reçoit les commandes (Google Apps Script, webhook, API…).
-   Laisser vide pour tester : la commande s'affiche seulement dans la console. */
-const ORDER_ENDPOINT = "";
+   Sur WordPress, l'extension « NutriGum Landing » remplace __NGL_API__ par l'adresse de son API :
+   la livraison est calculée par WooCommerce et chaque commande devient une commande WooCommerce.
+   Ailleurs (fichier seul), la commande s'affiche seulement dans la console. */
+const API = "__NGL_API__";
+const HAS_API = !API.startsWith("__");
 const UNIT_PRICE = 3100;
 const MAX_CURES = 5;
-
-/* Galerie */
+const fmt = n => Number(n).toLocaleString("fr-FR").replace(/[\u00a0\u202f]/g, " ");
 
 /* Wilayas */
 const wilayas = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"];
-const sel = document.getElementById("wilaya");
 const wilayasAr = ["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+const sel = document.getElementById("wilaya");
 wilayas.forEach((w, i) => {
   const n = String(i + 1).padStart(2, "0");
-  sel.add(new Option(`${n} - ${wilayasAr[i]}`, `${n} - ${w}`));
+  sel.add(new Option(`${n} - ${wilayasAr[i]}`, `DZ-${n}`));
 });
 
-/* Quantité */
+/* Livraison (tarifs WooCommerce) */
+const shipBox = document.getElementById("ship");
+const shipList = document.getElementById("shipList");
+const sumShip = document.getElementById("sumShip");
+let rates = [], rateId = "", ratesReq = 0;
+const arLabel = l => /domicile|home/i.test(l) ? "التوصيل إلى المنزل" : /stop|desk|bureau|agence|relais|point/i.test(l) ? "الاستلام من مكتب التوصيل" : l;
+const shipCost = () => { const r = rates.find(x => x.id === rateId); return r ? Number(r.cost) || 0 : 0; };
+async function loadRates(){
+  if (!HAS_API) return;
+  const req = ++ratesReq;
+  if (!sel.value) { rates = []; renderShip(); return; }
+  sumShip.textContent = "…";
+  let list = [];
+  try {
+    const r = await fetch(`${API}rates?state=${encodeURIComponent(sel.value)}&cures=${qty}`);
+    const j = await r.json();
+    list = Array.isArray(j.rates) ? j.rates : [];
+  } catch (e) { list = []; }
+  if (req !== ratesReq) return;
+  rates = list;
+  if (!rates.find(x => x.id === rateId)) rateId = rates[0] ? rates[0].id : "";
+  renderShip();
+}
+function renderShip(){
+  shipList.textContent = "";
+  rates.forEach(r => {
+    const lab = document.createElement("label");
+    lab.className = "ship-opt";
+    const inp = document.createElement("input");
+    inp.type = "radio"; inp.name = "ship"; inp.value = r.id; inp.checked = r.id === rateId;
+    inp.addEventListener("change", () => { rateId = r.id; renderTotals(); });
+    const t = document.createElement("span"); t.textContent = arLabel(r.label);
+    const c = document.createElement("b"); c.className = "num"; c.textContent = Number(r.cost) > 0 ? `${fmt(r.cost)} دج` : "مجاني";
+    lab.append(inp, t, c); shipList.append(lab);
+  });
+  shipBox.hidden = !rates.length;
+  renderTotals();
+}
+
+/* Quantité et total */
 let qty = 1;
-const fmt = n => n.toLocaleString("fr-FR").replace(/[  ]/g, " ");
 const [minus, plus] = document.querySelectorAll(".stepper button");
+function renderTotals(){
+  const ship = shipCost();
+  document.getElementById("sumTotal").textContent = `${fmt(qty * UNIT_PRICE + ship)} دج`;
+  sumShip.textContent = rates.length ? (ship > 0 ? `${fmt(ship)} دج` : "مجاني") : (HAS_API && !sel.value ? "حسب الولاية" : "يُؤكَّد عبر الهاتف");
+}
 function renderQty(){
   document.getElementById("qty").textContent = qty;
   document.getElementById("sumBottles").textContent = qty * 3;
   document.getElementById("sumFree").textContent = qty;
-  document.getElementById("sumTotal").textContent = `${fmt(qty * UNIT_PRICE)} دج`;
   minus.disabled = qty <= 1;
   plus.disabled = qty >= MAX_CURES;
+  renderTotals();
 }
 [minus, plus].forEach(b => b.addEventListener("click", () => {
   qty = Math.min(MAX_CURES, Math.max(1, qty + Number(b.dataset.step)));
   renderQty();
+  loadRates();
 }));
+sel.addEventListener("change", loadRates);
+renderTotals();
 
 /* Validation + envoi */
 const form = document.getElementById("orderForm");
@@ -793,32 +857,38 @@ form.addEventListener("submit", async e => {
   const btn = document.getElementById("submitBtn");
   const label = btn.innerHTML;
   btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+  const wi = sel.selectedIndex - 1;
   const order = {
-    produit: "NutriGum Gummies Cheveux & Ongles - Cure 3 mois (2+1 offert)",
-    cures: qty, flacons: qty * 3, total_da: qty * UNIT_PRICE,
-    nom: form.elements.name.value.trim(),
-    telephone: form.elements.phone.value.trim(),
-    wilaya: form.elements.wilaya.value,
+    cures: qty,
+    name: form.elements.name.value.trim(),
+    phone: form.elements.phone.value.trim(),
+    state: sel.value,
+    wilaya: `${String(wi + 1).padStart(2, "0")} - ${wilayas[wi]}`,
     commune: form.elements.commune.value.trim(),
-    adresse: form.elements.address.value.trim(),
-    date: new Date().toISOString()
+    address: form.elements.address.value.trim(),
+    rate_id: rateId,
+    website: form.elements.website.value
   };
   try {
-    if (ORDER_ENDPOINT) {
-      await fetch(ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) });
+    let no = "";
+    if (HAS_API) {
+      const res = await fetch(`${API}order`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.ok) throw new Error(j.message || "error");
+      no = j.order || "";
     } else {
-      console.log("Commande (aucun ORDER_ENDPOINT configuré) :", order);
+      console.log("Commande (pas d'API WordPress) :", order);
     }
-    document.getElementById("donePhone").textContent = order.telephone;
+    document.getElementById("donePhone").textContent = order.phone;
+    if (no) { const d = document.getElementById("doneNo"); d.textContent = `رقم الطلب: ${no}`; d.hidden = false; }
     form.hidden = true;
     document.getElementById("done").classList.add("show");
     document.querySelector(".coupon").scrollIntoView({ block: "center" });
   } catch (err) {
     btn.disabled = false; btn.innerHTML = label;
-    alert("تعذّر إرسال الطلب. تحققي من الاتصال وأعيدي المحاولة.");
+    alert(err && err.message && err.message !== "error" && !/fetch/i.test(err.message) ? err.message : "تعذّر إرسال الطلب. تحققي من الاتصال وأعيدي المحاولة.");
   }
 });
-
 /* Barre fixe mobile : visible après le haut de page, cachée sur le bon de commande */
 const sticky = document.getElementById("sticky");
 let heroOut = false, orderIn = false;
