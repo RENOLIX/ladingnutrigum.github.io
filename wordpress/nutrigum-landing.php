@@ -2,7 +2,7 @@
 /**
  * Plugin Name: NutriGum Landing – Nos offres
  * Description: Page « Nos offres » (cure 3 mois, 2 flacons achetés = 1 offert) affichée seule, sans le menu du site. Chaque commande du formulaire devient une commande WooCommerce (paiement à la livraison), avec la livraison calculée par WooCommerce.
- * Version: 1.1.1
+ * Version: 1.2.0
  * Author: NutriGum
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -411,4 +411,34 @@ function ngl_rest_order( WP_REST_Request $request ) {
 			'redirect' => ngl_thanks_url( $order ),
 		)
 	);
+}
+
+/* ------------------------------------------------------------------ *
+ * [nutrigum_commande] : numéro et montant de la commande, à placer dans
+ * la page Merci construite avec Elementor (reprend le style du bloc).
+ * ------------------------------------------------------------------ */
+
+add_shortcode( 'nutrigum_commande', 'ngl_order_line_shortcode' );
+function ngl_order_line_shortcode() {
+	$id  = isset( $_GET['commande'] ) ? absint( $_GET['commande'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	$key = isset( $_GET['cle'] ) ? sanitize_text_field( wp_unslash( $_GET['cle'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! $id || ! $key || ! function_exists( 'wc_get_order' ) ) {
+		return '';
+	}
+	$order = wc_get_order( $id );
+	if ( ! $order || ! hash_equals( $order->get_order_key(), $key ) ) {
+		return '';
+	}
+	$total = html_entity_decode( wp_strip_all_tags( wc_price( $order->get_total() ) ), ENT_QUOTES, 'UTF-8' );
+	$html  = '<span class="ngl-cmd" style="display:inline-block;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700">'
+		. esc_html( sprintf( 'Commande n° %s · %s', $order->get_order_number(), $total ) )
+		. '</span>';
+
+	if ( ! $order->get_meta( '_ngl_pixel_done' ) ) {
+		$order->update_meta_data( '_ngl_pixel_done', 1 );
+		$order->save();
+		$html .= '<script>if(typeof fbq==="function"){fbq("track","Purchase",{value:' . (float) $order->get_total()
+			. ',currency:"' . esc_js( $order->get_currency() ) . '",content_ids:["' . (int) NGL_PRODUCT_ID . '"],content_type:"product"},{eventID:"ngl-' . (int) $order->get_id() . '"});}</script>';
+	}
+	return $html;
 }
