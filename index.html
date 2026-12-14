@@ -876,6 +876,7 @@ form.addEventListener("submit", async e => {
       const j = await res.json().catch(() => ({}));
       if (!res.ok || !j.ok) throw new Error(j.message || "error");
       no = j.order || "";
+      if (j.redirect) { window.location.assign(j.redirect); return; }
     } else {
       console.log("Commande (pas d'API WordPress) :", order);
     }
