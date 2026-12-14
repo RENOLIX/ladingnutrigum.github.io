@@ -577,7 +577,7 @@ footer ul{list-style:none;display:grid;gap:4px}
             <div class="line"><span>العلب المستلمة</span><span class="num" id="sumBottles">3</span></div>
             <div class="line"><span>منها مجانية</span><span class="num ok" id="sumFree">1</span></div>
             <div class="line"><span>التوصيل</span><span id="sumShip" style="color:var(--ink-2);font-size:.92rem">يُؤكَّد عبر الهاتف</span></div>
-            <div class="line total"><span>المجموع</span><span class="num" id="sumTotal">3100 دج</span></div>
+            <div class="line total"><span>المجموع</span><span class="num" id="sumTotal">&#x2066;3&nbsp;100&#x2069; دج</span></div>
           </div>
 
           <button type="submit" class="btn btn-rasp btn-block" id="submitBtn">تأكيد الطلب <svg class="i"><use href="#i-arrow"/></svg></button>
@@ -751,7 +751,7 @@ const API = "__NGL_API__";
 const HAS_API = !API.startsWith("__");
 const UNIT_PRICE = 3100;
 const MAX_CURES = 5;
-const fmt = n => Number(n).toLocaleString("fr-FR").replace(/[\u00a0\u202f]/g, " ");
+const fmt = n => "\u2066" + Number(n).toLocaleString("fr-FR").replace(/[\u00a0\u202f]/g, "\u00a0") + "\u2069";
 
 /* Wilayas */
 const wilayas = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"];

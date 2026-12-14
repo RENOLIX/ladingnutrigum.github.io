@@ -1,8 +1,8 @@
-<?php
+﻿<?php
 /**
  * Plugin Name: NutriGum Landing – Nos offres
  * Description: Page « Nos offres » (cure 3 mois, 2 flacons achetés = 1 offert) affichée seule, sans le menu du site. Chaque commande du formulaire devient une commande WooCommerce (paiement à la livraison), avec la livraison calculée par WooCommerce.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: NutriGum
  * Requires at least: 6.0
  * Requires PHP: 7.4
